@@ -1,3 +1,26 @@
+# SA-MP-MySQL — Rust port (Fase 8)
+
+> **Rust rewrite** for [samp-server-rust](https://github.com/NathanKanaeru/samp-rust),
+> clean-room MySQL/MariaDB wire protocol from public documentation.
+> Source: [`rust/crates/plugin-mysql`](rust/crates/plugin-mysql) —
+> 62 natives + `OnQueryError`, identical `a_mysql.inc` R41 API,
+> threaded tquery/pquery pools, cache, ORM, mysql_format.
+> QA: 16 host tests (mock MySQL server: native/caching_sha2 auth,
+> SELECT/INSERT/ERR/multi-result); see
+> [`rust/crates/plugin-mysql/QA-LEDGER.md`](rust/crates/plugin-mysql/QA-LEDGER.md).
+> Not yet proven against a real MySQL/MariaDB server. No TLS yet
+> (SSL_ENABLE is rejected, not silently plaintext); ORM variables are
+> snapshots (ABI has no persistent Pawn references).
+> Build: `cd rust && cargo build --release -p plugin-mysql`, or
+> static-link via the server `plugin-mysql` feature.
+>
+> Credits: original SA-MP-MySQL by **BlueG (pBlueG)**. Licence: see
+> [LICENSE](LICENSE) (unchanged). Fork of
+> [pBlueG/SA-MP-MySQL](https://github.com/pBlueG/SA-MP-MySQL);
+> original docs below.
+
+---
+
 # MySQL Plugin for San Andreas Multiplayer (SA:MP)
 
 | Travis CI | AppVeyor | Total downloads | Latest release |
